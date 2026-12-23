@@ -143,7 +143,8 @@ function create_revision($post, $is_original=false) {
 }
 
 function publish($post, $original) {
-  if (user_can_publish_revision() || is_cron()) {
+  // Publishing replaces the original, so the user has to be allowed to edit that post too.
+  if ((user_can_publish_revision() && current_user_can('edit_post', $original->ID)) || is_cron()) {
 
     if (keep_original_on_publish()) {
       create_revision($original);    // keep a backup copy of the live post.
@@ -393,7 +394,7 @@ function add_dashboard_widget() {
 // Echo the content of the dashboard widget.
 function do_dashboard_widget() {
 	$query = new \WP_Query(array(
-		'post_type'   => \apply_filters('revisionize_dashboard_widget_post_types', ['any']),
+		'post_type'   => \apply_filters('revisionize_dashboard_widget_post_types', 'any'),
 		'post_status' => ['pending'],
 		'meta_query'  => array(
 			array(

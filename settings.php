@@ -303,7 +303,7 @@ function is_on_network_settings_page() {
 }
 
 function on_settings_saved($settings=null) {
-	if (current_user_can('install_plugins') && !empty($_FILES['revisionize_addon_file']['tmp_name'])) {
+	if (current_user_can('install_plugins') && wp_is_file_mod_allowed('revisionize_install_addon') && !empty($_FILES['revisionize_addon_file']['tmp_name'])) {
 		install_addon($_FILES['revisionize_addon_file']['tmp_name']);
 	}
 	return $settings;
