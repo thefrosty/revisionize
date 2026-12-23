@@ -143,7 +143,8 @@ function create_revision($post, $is_original=false) {
 }
 
 function publish($post, $original) {
-  if (user_can_publish_revision() || is_cron()) {
+  // Publishing replaces the original, so the user has to be allowed to edit that post too.
+  if ((user_can_publish_revision() && current_user_can('edit_post', $original->ID)) || is_cron()) {
 
     if (keep_original_on_publish()) {
       create_revision($original);    // keep a backup copy of the live post.
