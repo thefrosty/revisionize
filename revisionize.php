@@ -3,7 +3,7 @@
  Plugin Name: Revisionize
  Plugin URI: https://github.com/thefrosty/revisionize/
  Description: Draft up revisions of live, published content. The live content doesn't change until you publish the revision manually or with the scheduling system.
- Version: 2.5.0
+ Version: 2.5.1
  Author: Jamie Chong
  Author URI: https://austin.passy.co
  Text Domain: revisionize
