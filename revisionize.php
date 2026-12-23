@@ -393,7 +393,7 @@ function add_dashboard_widget() {
 // Echo the content of the dashboard widget.
 function do_dashboard_widget() {
 	$query = new \WP_Query(array(
-		'post_type'   => \apply_filters('revisionize_dashboard_widget_post_types', ['any']),
+		'post_type'   => \apply_filters('revisionize_dashboard_widget_post_types', 'any'),
 		'post_status' => ['pending'],
 		'meta_query'  => array(
 			array(
